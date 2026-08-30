@@ -1,0 +1,44 @@
+{
+ "actions": [],
+ "autoname": "TSL-.YYYY.-.#####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date", "item", "warehouse",
+  "column_break_1",
+  "opening_qty", "in_qty", "out_qty", "balance_qty",
+  "section_break_2",
+  "rate", "value", "reference_type", "reference_name", "remarks"
+ ],
+ "fields": [
+  {"fieldname": "posting_date", "fieldtype": "Date", "label": "Date", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "item", "fieldtype": "Link", "label": "Item", "options": "Textile Item", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "warehouse", "fieldtype": "Data", "label": "Warehouse", "in_list_view": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "opening_qty", "fieldtype": "Float", "label": "Opening Qty", "default": "0"},
+  {"fieldname": "in_qty", "fieldtype": "Float", "label": "In Qty", "default": "0", "in_list_view": 1},
+  {"fieldname": "out_qty", "fieldtype": "Float", "label": "Out Qty", "default": "0", "in_list_view": 1},
+  {"fieldname": "balance_qty", "fieldtype": "Float", "label": "Balance Qty", "default": "0", "in_list_view": 1},
+  {"fieldname": "section_break_2", "fieldtype": "Section Break"},
+  {"fieldname": "rate", "fieldtype": "Currency", "label": "Rate"},
+  {"fieldname": "value", "fieldtype": "Currency", "label": "Value"},
+  {"fieldname": "reference_type", "fieldtype": "Data", "label": "Reference Type"},
+  {"fieldname": "reference_name", "fieldtype": "Data", "label": "Reference No"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Texttile App",
+ "name": "Textile Stock Ledger",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}
+ ],
+ "sort_field": "posting_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

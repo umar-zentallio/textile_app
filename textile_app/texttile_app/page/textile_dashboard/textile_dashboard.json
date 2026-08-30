@@ -1,0 +1,19 @@
+{
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Texttile App",
+ "name": "textile-dashboard",
+ "owner": "Administrator",
+ "page_name": "textile-dashboard",
+ "restrict_to_domain": "",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "All"}
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "Textile Dashboard"
+}

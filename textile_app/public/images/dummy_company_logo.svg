@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="96" viewBox="0 0 320 96" role="img" aria-label="Demo company logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="96" rx="14" fill="#f8fafc"/>
+  <rect x="8" y="8" width="304" height="80" rx="10" fill="url(#g)"/>
+  <g fill="#ffffff">
+    <circle cx="52" cy="48" r="21" opacity="0.18"/>
+    <path d="M34 60 L52 30 L70 60 Z" fill="#ffffff"/>
+    <rect x="82" y="35" width="5" height="26" rx="2"/>
+    <text x="96" y="49" font-size="22" font-family="Arial, sans-serif" font-weight="700" letter-spacing="0.8">TEXTILE CO.</text>
+    <text x="96" y="67" font-size="12" font-family="Arial, sans-serif" opacity="0.9">Demo Invoice Branding</text>
+  </g>
+</svg>

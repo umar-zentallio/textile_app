@@ -1,0 +1,34 @@
+{
+ "actions": [],
+ "autoname": "TEMP-.#####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["employee_name","cnic","phone","designation","department","column_break_1","address","salary","joining_date","status"],
+ "fields": [
+  {"fieldname": "employee_name", "fieldtype": "Data", "label": "Employee Name", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "cnic", "fieldtype": "Data", "label": "CNIC"},
+  {"fieldname": "phone", "fieldtype": "Data", "label": "Phone", "in_list_view": 1},
+  {"fieldname": "designation", "fieldtype": "Data", "label": "Designation", "in_list_view": 1},
+  {"fieldname": "department", "fieldtype": "Data", "label": "Department"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "address", "fieldtype": "Small Text", "label": "Address"},
+  {"fieldname": "salary", "fieldtype": "Currency", "label": "Basic Salary"},
+  {"fieldname": "joining_date", "fieldtype": "Date", "label": "Joining Date"},
+  {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Active\nInactive\nLeft", "default": "Active", "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Texttile App",
+ "name": "Textile Employee",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

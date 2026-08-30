@@ -1,0 +1,32 @@
+{
+ "actions": [],
+ "autoname": "TEXP-.YYYY.-.#####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["posting_date","expense_category","paid_from","amount","vendor_or_person","reference_no","remarks"],
+ "fields": [
+  {"fieldname": "posting_date", "fieldtype": "Date", "label": "Date", "reqd": 1, "default": "Today", "in_list_view": 1},
+  {"fieldname": "expense_category", "fieldtype": "Select", "label": "Expense Category", "reqd": 1,
+   "options": "Electricity\nRent\nSalaries\nFuel\nInternet\nOffice Expense\nTransport\nOther", "in_list_view": 1},
+  {"fieldname": "paid_from", "fieldtype": "Select", "label": "Paid From", "options": "Cash\nBank", "in_list_view": 1},
+  {"fieldname": "amount", "fieldtype": "Currency", "label": "Amount", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "vendor_or_person", "fieldtype": "Data", "label": "Vendor / Person"},
+  {"fieldname": "reference_no", "fieldtype": "Data", "label": "Reference No"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Texttile App",
+ "name": "Textile Expense",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}
+ ],
+ "sort_field": "posting_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

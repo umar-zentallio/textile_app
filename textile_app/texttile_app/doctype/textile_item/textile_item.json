@@ -1,0 +1,44 @@
+{
+ "actions": [],
+ "autoname": "field:item_code",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code", "item_name", "item_group", "fabric_type",
+  "column_break_1",
+  "gsm", "width", "color", "design",
+  "section_break_2",
+  "unit", "reorder_level", "is_active"
+ ],
+ "fields": [
+  {"fieldname": "item_code", "fieldtype": "Data", "label": "Item Code", "reqd": 1, "unique": 1, "in_list_view": 1},
+  {"fieldname": "item_name", "fieldtype": "Data", "label": "Item Name", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "item_group", "fieldtype": "Select", "label": "Item Group", "options": "Grey Fabric\nFinished Fabric\nDyed Fabric\nYarn\nChemical\nOther", "in_list_view": 1},
+  {"fieldname": "fabric_type", "fieldtype": "Select", "label": "Fabric Type", "options": "Knit\nWoven\nNon-Woven\nOther"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "gsm", "fieldtype": "Float", "label": "GSM"},
+  {"fieldname": "width", "fieldtype": "Float", "label": "Width (inches)"},
+  {"fieldname": "color", "fieldtype": "Data", "label": "Color"},
+  {"fieldname": "design", "fieldtype": "Data", "label": "Design / Pattern"},
+  {"fieldname": "section_break_2", "fieldtype": "Section Break"},
+  {"fieldname": "unit", "fieldtype": "Select", "label": "Default Unit", "options": "Meters\nYards\nKg\nPcs"},
+  {"fieldname": "reorder_level", "fieldtype": "Float", "label": "Reorder Level", "default": "0"},
+  {"fieldname": "is_active", "fieldtype": "Check", "label": "Is Active", "default": "1"}
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Texttile App",
+ "name": "Textile Item",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

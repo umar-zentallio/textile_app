@@ -1,0 +1,51 @@
+{
+ "actions": [],
+ "autoname": "TINV-.YYYY.-.#####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "field_order": [
+  "customer", "posting_date", "due_date", "payment_status", "status",
+  "column_break_1",
+  "remarks",
+  "section_break_items",
+  "items",
+  "section_break_totals",
+  "total_qty", "total_amount", "tax_amount", "discount_amount", "grand_total",
+  "paid_amount", "outstanding_amount"
+ ],
+ "fields": [
+  {"fieldname": "customer", "fieldtype": "Link", "label": "Customer", "options": "Textile Customer", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "posting_date", "fieldtype": "Date", "label": "Invoice Date", "reqd": 1, "default": "Today", "in_list_view": 1},
+  {"fieldname": "due_date", "fieldtype": "Date", "label": "Due Date"},
+  {"fieldname": "payment_status", "fieldtype": "Select", "label": "Payment Status", "options": "Unpaid\nPartial\nPaid", "default": "Unpaid", "in_list_view": 1},
+  {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Draft\nSubmitted\nCancelled", "default": "Draft"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"},
+  {"fieldname": "section_break_items", "fieldtype": "Section Break", "label": "Items"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Items", "options": "Textile Sales Invoice Item"},
+  {"fieldname": "section_break_totals", "fieldtype": "Section Break", "label": "Totals"},
+  {"fieldname": "total_qty", "fieldtype": "Float", "label": "Total Qty", "read_only": 1},
+  {"fieldname": "total_amount", "fieldtype": "Currency", "label": "Total Amount", "read_only": 1},
+  {"fieldname": "tax_amount", "fieldtype": "Currency", "label": "Tax Amount", "default": "0"},
+  {"fieldname": "discount_amount", "fieldtype": "Currency", "label": "Discount Amount", "default": "0"},
+  {"fieldname": "grand_total", "fieldtype": "Currency", "label": "Grand Total", "read_only": 1, "in_list_view": 1, "bold": 1},
+  {"fieldname": "paid_amount", "fieldtype": "Currency", "label": "Paid Amount", "default": "0"},
+  {"fieldname": "outstanding_amount", "fieldtype": "Currency", "label": "Outstanding Amount", "read_only": 1}
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Texttile App",
+ "name": "Textile Sales Invoice",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "submit": 1, "cancel": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}
+ ],
+ "sort_field": "posting_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

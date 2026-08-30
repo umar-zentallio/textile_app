@@ -1,0 +1,33 @@
+{
+ "actions": [],
+ "autoname": "TPAY-.YYYY.-.#####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["employee","payroll_month","basic_salary","allowances","deductions","advance","net_salary","payment_status"],
+ "fields": [
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Employee", "options": "Textile Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "payroll_month", "fieldtype": "Data", "label": "Month (YYYY-MM)", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "basic_salary", "fieldtype": "Currency", "label": "Basic Salary"},
+  {"fieldname": "allowances", "fieldtype": "Currency", "label": "Allowances", "default": "0"},
+  {"fieldname": "deductions", "fieldtype": "Currency", "label": "Deductions", "default": "0"},
+  {"fieldname": "advance", "fieldtype": "Currency", "label": "Advance", "default": "0"},
+  {"fieldname": "net_salary", "fieldtype": "Currency", "label": "Net Salary", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "payment_status", "fieldtype": "Select", "label": "Payment Status",
+   "options": "Pending\nPaid", "default": "Pending", "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Texttile App",
+ "name": "Textile Payroll",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}
+ ],
+ "sort_field": "payroll_month",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
