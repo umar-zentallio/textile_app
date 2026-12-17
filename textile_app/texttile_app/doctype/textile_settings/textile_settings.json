@@ -14,7 +14,7 @@
  "fields": [
   {"fieldname": "company_name", "fieldtype": "Data", "label": "Company Name"},
   {"fieldname": "default_currency", "fieldtype": "Data", "label": "Default Currency", "default": "PKR"},
-  {"fieldname": "default_unit", "fieldtype": "Select", "label": "Default Unit", "options": "Meters\nYards\nKg\nPcs", "default": "Meters"},
+  {"fieldname": "default_unit", "fieldtype": "Select", "label": "Default Unit", "options": "Yards\nMeters\nKg\nPcs", "default": "Yards"},
   {"fieldname": "default_warehouse", "fieldtype": "Data", "label": "Default Warehouse", "default": "Main Warehouse"},
   {"fieldname": "section_break_2", "fieldtype": "Section Break", "label": "Stock Settings"},
   {"fieldname": "low_stock_reorder_level", "fieldtype": "Float", "label": "Low Stock Reorder Level", "default": "10"},
@@ -25,7 +25,7 @@
   {"fieldname": "invoice_print_footer", "fieldtype": "Small Text", "label": "Invoice Print Footer"}
  ],
  "links": [],
- "modified": "2024-01-01 00:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Texttile App",
  "name": "Textile Settings",

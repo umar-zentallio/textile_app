@@ -4,13 +4,7 @@
  "creation": "2024-01-01 00:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": [
-  "item_code", "item_name", "item_group", "fabric_type",
-  "column_break_1",
-  "gsm", "width", "color", "design",
-  "section_break_2",
-  "unit", "reorder_level", "is_active"
- ],
+ "field_order": ["item_code", "item_name", "item_group", "fabric_type", "column_break_1", "gsm", "width", "color", "design", "section_break_2", "unit", "qty_per_pack", "reorder_level", "is_active"],
  "fields": [
   {"fieldname": "item_code", "fieldtype": "Data", "label": "Item Code", "reqd": 1, "unique": 1, "in_list_view": 1},
   {"fieldname": "item_name", "fieldtype": "Data", "label": "Item Name", "reqd": 1, "in_list_view": 1},
@@ -22,21 +16,19 @@
   {"fieldname": "color", "fieldtype": "Data", "label": "Color"},
   {"fieldname": "design", "fieldtype": "Data", "label": "Design / Pattern"},
   {"fieldname": "section_break_2", "fieldtype": "Section Break"},
-  {"fieldname": "unit", "fieldtype": "Select", "label": "Default Unit", "options": "Meters\nYards\nKg\nPcs"},
+  {"fieldname": "unit", "fieldtype": "Select", "label": "Default Unit", "options": "Yards\nMeters\nKg\nPcs", "default": "Yards"},
+  {"fieldname": "qty_per_pack", "fieldtype": "Float", "label": "Qty per Pack", "description": "Default quantity (in the item's unit) inside one pack"},
   {"fieldname": "reorder_level", "fieldtype": "Float", "label": "Reorder Level", "default": "0"},
   {"fieldname": "is_active", "fieldtype": "Check", "label": "Is Active", "default": "1"}
  ],
  "links": [],
- "modified": "2024-01-01 00:00:00.000000",
+ "modified": "2026-12-17 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Texttile App",
  "name": "Textile Item",
  "naming_rule": "By fieldname",
  "owner": "Administrator",
- "permissions": [
-  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
-  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}
- ],
+ "permissions": [{"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1}, {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "All", "share": 1, "write": 1}],
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

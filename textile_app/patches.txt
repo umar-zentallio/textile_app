@@ -4,3 +4,6 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+textile_app.patches.set_yards_default_unit
+textile_app.patches.set_sales_invoice_no
+textile_app.patches.repair_stock_and_accounts

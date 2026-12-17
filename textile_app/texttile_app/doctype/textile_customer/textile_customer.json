@@ -12,7 +12,7 @@
   "opening_balance", "credit_limit", "payment_terms"
  ],
  "fields": [
-  {"fieldname": "customer_name", "fieldtype": "Data", "label": "Customer Name", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "customer_name", "fieldtype": "Data", "label": "Client Name", "reqd": 1, "in_list_view": 1},
   {"fieldname": "mobile", "fieldtype": "Data", "label": "Mobile", "in_list_view": 1},
   {"fieldname": "phone", "fieldtype": "Data", "label": "Phone"},
   {"fieldname": "email", "fieldtype": "Data", "label": "Email", "options": "Email"},
@@ -26,7 +26,7 @@
   {"fieldname": "payment_terms", "fieldtype": "Data", "label": "Payment Terms"}
  ],
  "links": [],
- "modified": "2024-01-01 00:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Texttile App",
  "name": "Textile Customer",

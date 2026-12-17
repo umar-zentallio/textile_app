@@ -825,3 +825,195 @@
     .td-subtabs { gap: 4px; }
     .td-tab-content { padding: 14px 16px; }
 }
+
+/* ── Full-width layout (scoped to this page only) ── */
+body[data-route="textile-dashboard"] .navbar .container {
+    width: 100%;
+    max-width: 100%;
+}
+#page-textile-dashboard .page-head {
+    display: none;
+}
+#page-textile-dashboard .page-body,
+#page-textile-dashboard .page-body.container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+#page-textile-dashboard .page-wrapper,
+#page-textile-dashboard .page-content {
+    margin: 0;
+    padding: 0;
+}
+#page-textile-dashboard .td-app {
+    width: 100%;
+    height: calc(100vh - var(--navbar-height, 48px));
+}
+@media (max-width: 768px) {
+    #page-textile-dashboard .td-app { height: auto; }
+}
+
+/* ── Filter bars: labelled date inputs ── */
+.td-filter-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--td-text-muted);
+    white-space: nowrap;
+}
+
+/* ── Searchable inputs (pick an existing document) ── */
+.td-table .td-link {
+    min-width: 170px;
+}
+.td-fetch-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--td-text-muted);
+}
+.td-fetch-hint:empty {
+    display: none;
+}
+.td-fetch-hint strong {
+    color: var(--td-text);
+}
+
+/* ── Reports tab: report picker cards ── */
+.td-reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+}
+.td-report-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--td-surface);
+    border: 1px solid var(--td-border);
+    border-radius: var(--td-radius);
+    box-shadow: var(--td-shadow-sm);
+    cursor: pointer;
+    transition: transform var(--td-transition), box-shadow var(--td-transition), border-color var(--td-transition);
+}
+.td-report-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--td-shadow);
+    border-color: var(--td-primary);
+}
+.td-report-card.active {
+    border-color: var(--td-primary);
+    background: var(--td-primary-light);
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+}
+.td-report-icon {
+    flex: 0 0 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: var(--td-bg);
+    border-radius: var(--td-radius-sm);
+}
+.td-report-card.active .td-report-icon { background: var(--td-surface); }
+.td-report-label { font-size: 13px; font-weight: 600; color: var(--td-text); line-height: 1.3; }
+.td-report-card.active .td-report-label { color: var(--td-primary-dark); }
+
+/* ── Financial report tables ── */
+.td-report-subtitle { font-size: 12px; color: var(--td-text-muted); margin: -6px 0 14px; }
+.td-report-table td { padding: 9px 14px; }
+.td-report-table th { font-size: 12px; }
+.td-amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.td-report-total td { background: #f8fafc; border-top: 2px solid var(--td-border); }
+.td-neg { color: var(--td-danger); }
+.td-profit td { color: var(--td-success); }
+.td-loss td { color: var(--td-danger); }
+.td-col-12 { grid-column: 1 / -1; min-width: 0; }
+
+/* ── Profile / info rows ── */
+.td-profile { display: flex; flex-direction: column; }
+.td-profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+}
+.td-profile-row span:first-child { color: var(--td-text-muted); }
+.td-profile hr { margin: 8px 0; border-color: var(--td-border); }
+.td-info-row {
+    grid-column: 1 / -1;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: var(--td-primary-light);
+    border-radius: var(--td-radius-sm);
+    font-size: 13px;
+    color: var(--td-text);
+}
+
+/* ── Clickable list rows → details dialog ── */
+.td-table tr.td-clickable { cursor: pointer; }
+.td-table tr.td-clickable:hover td { background: var(--td-primary-light); }
+
+.td-modal.td-modal-wide { max-width: 1100px; }
+.td-detail-id {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--td-text-muted);
+}
+.td-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--td-border);
+    border: 1px solid var(--td-border);
+    border-radius: var(--td-radius-sm);
+    overflow: hidden;
+}
+.td-detail-field { background: var(--td-surface); padding: 10px 14px; min-width: 0; }
+.td-detail-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--td-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+}
+.td-detail-value { font-size: 13px; color: var(--td-text); word-break: break-word; }
+.td-detail-subtitle { margin: 18px 0 8px; font-size: 14px; font-weight: 700; color: var(--td-text); }
+.td-modal-footer a.td-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* ── Validation states ── */
+.td-input.td-input-error,
+.td-input.td-input-error:focus { border-color: var(--td-danger); box-shadow: 0 0 0 3px rgba(239,68,68,0.12); }
+.td-text-danger { color: var(--td-danger); }
+
+/* ── Financial statements & report totals ── */
+tr.td-report-section { background: none; box-shadow: none; border: 0; padding: 0; }
+tr.td-report-section td {
+    background: #f1f5f9;
+    color: var(--td-text);
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding-top: 12px;
+}
+.td-report-table .td-amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.td-report-table .td-amount.td-neg { color: #b91c1c; }
+.td-report-total.td-profit td, .td-report-total.td-profit .td-amount { color: #047857; }
+.td-report-total.td-loss td, .td-report-total.td-loss .td-amount { color: #b91c1c; }
+.td-report-note { font-size: 12px; color: var(--td-text-muted, #64748b); margin-top: 10px; }
+.td-table td.td-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.td-table tfoot tr.td-total-row td {
+    font-weight: 700;
+    background: #f8fafc;
+    border-top: 2px solid var(--td-border);
+}
