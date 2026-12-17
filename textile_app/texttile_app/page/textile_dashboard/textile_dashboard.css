@@ -1017,3 +1017,42 @@ tr.td-report-section td {
     background: #f8fafc;
     border-top: 2px solid var(--td-border);
 }
+
+/* ── Smaller screens: never squeeze, scroll sideways instead ──
+   Tables keep their natural width (no wrapped IDs, no stacked buttons) and
+   scroll left/right inside their box; the whole tab scrolls sideways when the
+   window is narrower than the layout needs. */
+.td-main { min-width: 0; overflow-x: auto; }
+.td-tab-content { min-width: 760px; }
+.td-table-wrap, .td-scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+.td-table-wrap::-webkit-scrollbar, .td-scroll-x::-webkit-scrollbar, .td-main::-webkit-scrollbar { height: 8px; }
+.td-table-wrap::-webkit-scrollbar-thumb, .td-scroll-x::-webkit-scrollbar-thumb, .td-main::-webkit-scrollbar-thumb {
+    background: #cbd5e1; border-radius: 4px;
+}
+.td-table th, .td-table td { white-space: nowrap; }
+.td-table td.td-text-wrap { white-space: normal; min-width: 180px; max-width: 320px; }
+.td-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+.td-actions:empty { display: none; }
+.td-subtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.td-subtab-btn { flex-shrink: 0; white-space: nowrap; }
+.td-row > *, .td-col-6, .td-col-12 { min-width: 0; }
+/* item rows inside forms (PO / GRN / Invoice) */
+.td-modal .td-scroll-x { margin-bottom: 4px; }
+.td-modal .td-scroll-x .td-table input,
+.td-modal .td-scroll-x .td-table select { min-width: 90px; }
+.td-modal .td-scroll-x .td-table td:first-child input { min-width: 200px; }
+
+@media (max-width: 768px) {
+    .td-tab-content { min-width: 0; }
+}
+/* Long lists scroll inside their box, so the sideways scrollbar is always on screen;
+   the header row (and totals row) stay visible while scrolling. */
+.td-table-wrap { max-height: 72vh; overflow-y: auto; }
+.td-table thead th { position: sticky; top: 0; z-index: 2; }
+.td-table tfoot td { position: sticky; bottom: 0; z-index: 2; }
+.td-modal .td-table-wrap { max-height: 50vh; }

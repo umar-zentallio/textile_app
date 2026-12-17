@@ -496,6 +496,9 @@ function status_badge(status) {
 	return `<span class="td-badge td-badge-${color}">${status || ""}</span>`;
 }
 
+// Free-text columns that may wrap onto two lines (everything else stays on one line and scrolls).
+const TD_WRAP_KEYS = ["remarks", "reason", "address", "description"];
+
 // Readable voucher type: "Textile Sales Invoice" -> "Sales Invoice" (and Customer -> Client).
 function voucher_label(v) {
 	return term(String(v || "").replace(/^Textile /, ""));
@@ -534,10 +537,11 @@ function render_table(columns, rows, actions_fn, detail, opts) {
 				else if (c.type === "badge") val = status_badge(val);
 				else if (c.type === "term") val = term(val);
 				else if (c.type === "voucher") val = voucher_label(val);
-				const cls = c.type === "currency" || c.type === "qty" ? ` class="td-num"` : "";
+				const cls = c.type === "currency" || c.type === "qty" ? ` class="td-num"`
+					: c.wrap || TD_WRAP_KEYS.includes(c.key) ? ` class="td-text-wrap"` : "";
 				return `<td${cls}>${val !== undefined && val !== null ? val : ""}</td>`;
 			})
-			.join("")}${actions_fn ? `<td>${actions_fn(row)}</td>` : ""}</tr>`;
+			.join("")}${actions_fn ? `<td><div class="td-actions">${actions_fn(row)}</div></td>` : ""}</tr>`;
 	});
 	html += `</tbody>`;
 	if (opts && opts.totals) {
@@ -1551,12 +1555,12 @@ function open_purchase_order_modal(name, existing) {
 		</div>
 		<h4 style="margin:12px 0 8px">Items</h4>
 		<div id="po-items-container">
-			<table class="td-table" id="po-items-table">
+			<div class="td-scroll-x"><table class="td-table" id="po-items-table">
 				<thead><tr><th>Item</th><th>GSM</th><th>Width</th><th>Packs</th><th>Qty/Pack</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Amount</th><th></th></tr></thead>
 				<tbody id="po-items-body">
 					${(d.items && d.items.length ? d.items : [{}]).map((item, idx) => po_item_row(idx, item)).join("")}
 				</tbody>
-			</table>
+			</table></div>
 			<button class="td-btn td-btn-sm td-btn-primary" id="btn-add-po-item" style="margin-top:6px">+ Add Row</button>
 		</div>
 		<div class="td-form-grid" style="margin-top:10px">
@@ -1745,12 +1749,12 @@ function open_grn_modal(name, existing, po_name) {
 			${field_row("Remarks", textarea_input("grn_remarks", d.remarks))}
 		</div>
 		<h4 style="margin:12px 0 8px">Items Received</h4>
-		<table class="td-table">
+		<div class="td-scroll-x"><table class="td-table">
 			<thead><tr><th>Item</th><th>Packs</th><th>Qty/Pack</th><th>Qty Ordered</th><th>Qty Received</th><th>Unit</th><th>Rate</th><th>Amount</th><th></th></tr></thead>
 			<tbody id="grn-items-body">
 				${(d.items && d.items.length ? d.items : [{}]).map((item) => grn_item_row(item)).join("")}
 			</tbody>
-		</table>
+		</table></div>
 		<button class="td-btn td-btn-sm td-btn-primary" id="btn-add-grn-item" style="margin-top:6px">+ Add Row</button>
 	`;
 	const modal = open_modal(name ? "Edit GRN" : "Create GRN", body, `
@@ -2144,12 +2148,12 @@ function open_sale_invoice_modal(name, existing) {
 		<div class="td-fetch-hint" id="si_inv_hint"></div>
 		<div class="td-fetch-hint" id="si_client_hint"></div>
 		<h4 style="margin:12px 0 8px">Items</h4>
-		<table class="td-table">
+		<div class="td-scroll-x"><table class="td-table">
 			<thead><tr><th>Item</th><th>GSM</th><th>Width</th><th>Packs</th><th>Qty/Pack</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Amount</th><th></th></tr></thead>
 			<tbody id="si-items-body">
 				${(d.items && d.items.length ? d.items : [{}]).map((item, idx) => si_item_row(idx, item)).join("")}
 			</tbody>
-		</table>
+		</table></div>
 		<button class="td-btn td-btn-sm td-btn-primary" id="btn-add-si-item" style="margin-top:6px">+ Add Row</button>
 		<div class="td-form-grid" style="margin-top:10px">
 			${field_row("Tax Amount", num_input("si_tax", "Tax", d.tax_amount))}
